@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wireless Headphones | Product Page</title>
+    <style>
+        /* --- Design Tokens & Variables --- */
+        :root {
+            --primary: #111111;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-main: #374151;
+            --text-muted: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+            --radius: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Layout Grid --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* --- Gallery Component --- */
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image-wrapper {
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .main-image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .thumb {
+            width: 70px;
+            height: 70px;
+            border: 2px solid transparent;
+            border-radius: calc(var(--radius) - 2px);
+            background-color: var(--bg-light);
+            cursor: pointer;
+            padding: 4px;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .thumb.active, .thumb:hover {
+            border-color: var(--accent);
+        }
+
+        /* --- Product Info Component --- */
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .brand {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .rating-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.25rem;
+        }
+
+        .price-tag {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.9rem;
+            color: #f59e0b; /* Gold */
+        }
+
+        .review-count {
+            color: var(--text-muted);
+            margin-left: 0.25rem;
+        }
+
+        .description {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        /* --- Interactive Options --- */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--primary);
+        }
+
+        .color-pickers {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .color-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            outline: 1px solid var(--border-color);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .color-btn.active {
+            outline: 2px solid var(--accent);
+        }
+
+        /* --- Purchase Section --- */
+        .purchase-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            width: 40px;
+            height: 100%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background-color: var(--bg-light);
+        }
+
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .add-to-cart-btn {
+            flex-grow: 1;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.875rem 2rem;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- Features/Spec Sheet --- */
+        .specs-list {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .spec-item {
+            display: flex;
+            font-size: 0.875rem;
+        }
+
+        .spec-name {
+            width: 120px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .spec-value {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <main class="product-grid">
+            
+            <!-- Left Side: Product Gallery -->
+            <section class="gallery-container" aria-label="Product Images">
+                <div class="main-image-wrapper">
+                    <!-- Using placeholder images that mimic real products -->
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Premium Wireless Headphones - Matte Black View 1">
+                </div>
+                <div class="thumbnails">
+                    <img class="thumb active" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=150&q=80" alt="View 1" onclick="switchImage(this.src, 0)">
+                    <img class="thumb" src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=150&q=80" alt="View 2" onclick="switchImage(this.src, 1)">
+                    <img class="thumb" src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=150&q=80" alt="View 3" onclick="switchImage(this.src, 2)">
+                </div>
+            </section>
+
+            <!-- Right Side: Product Details & Buying Actions -->
+            <section class="product-info" aria-label="Product Details">
+                <div>
+                    <span class="brand">Acoustics Labs</span>
+                    <h1 class="title">Sonosonic Max Wireless</h1>
+                </div>
+
+                <div class="rating-price">
+                    <div class="price-tag">$299.00</div>
+                    <div class="rating">
+                        ★★★★★ <span class="review-count">(142 reviews)</span>
+                    </div>
+                </div>
+
+                <p class="description">
+                    Experience industry-leading hybrid Active Noise Cancellation engineered for pure musical immersion. Boasting custom-tuned 40mm dynamic drivers and an ultra-lightweight ergonomic headband, the Sonosonic Max delivers studio-grade clarity with up to 45 hours of continuous playback.
+                </p>
+
+                <!-- Color Selection -->
+                <div class="option-group">
+                    <span class="option-label">Color: <span id="colorName" style="font-weight: normal; color: var(--text-muted);">Matte Black</span></span>
+                    <div class="color-pickers">
+                        <button class="color-btn active" style="background-color: #111111;" onclick="selectColor(this, 'Matte Black')" aria-label="Matte Black"></button>
+                        <button class="color-btn" style="background-color: #71717a;" onclick="selectColor(this, 'Slate Gray')" aria-label="Slate Gray"></button>
+                        <button class="color-btn" style="background-color: #e2e8f0;" onclick="selectColor(this, 'Polar White')" aria-label="Polar White"></button>
+                    </div>
+                </div>
+
+                <!-- Quantity & Add to Cart -->
+                <div class="purchase-actions">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="updateQty(-1)" aria-label="Decrease quantity">−</button>
+                        <input type="number" id="quantity" class="qty-input" value="1" min="1" max="99" readonly>
+                        <button class="qty-btn" onclick="updateQty(1)" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+
+                <!-- Technical Specs Sheet -->
+                <div class="specs-list">
+                    <div class="spec-item">
+                        <span class="spec-name">Battery Life</span>
+                        <span class="spec-value">Up to 45 Hours (ANC off)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Bluetooth</span>
+                        <span class="spec-value">Version 5.3 (LE Audio Ready)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Weight</span>
+                        <span class="spec-value">250 grams</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- --- Interactivity Scripts --- -->
+    <script>
+        // Gallery Thumbnail Switcher
+        function switchImage(src, index) {
+            // Swap low-res thumbnail source logic for higher quality version if needed
+            // For this demo we reuse the unsplash high-res patterns natively
+            const mainImg = document.getElementById('mainImage');
+            mainImg.src = src.replace('&w=150', '&w=600');
+            
+            // Update active thumbnail classes
+            const thumbs = document.querySelectorAll('.thumb');
+            thumbs.forEach((thumb, i) => {
+                if(i === index) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+        }
+
+        // Color Picker State Management
+        function selectColor(element, name) {
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('colorName').innerText = name;
+        }
+
+        // Quantity Step Incrementer
+        function updateQty(change) {
+            const qtyInput = document.getElementById('quantity');
+            let currentVal = parseInt(qtyInput.value);
+            currentVal += change;
+            
+            if (currentVal < 1) currentVal = 1;
+            if (currentVal > 99) currentVal = 99;
+            
+            qtyInput.value = currentVal;
+        }
+
+        // Simulation Event Trigger 
+        function addToCart() {
+            const qty = document.getElementById('quantity').value;
+            const selectedColor = document.getElementById('colorName').innerText;
+            alert(`Success! Added ${qty} item(s) [Color: ${selectedColor}] to your cart.`);
+        }
+    </script>
+</body>
+</html>
