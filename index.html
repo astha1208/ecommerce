@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitMerch // Commit Your Style</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for clean UI elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mono {      font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- NAVIGATION BAR -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="filterCategory('all')">
+                <div class="bg-emerald-500 text-slate-950 p-2 rounded-lg font-bold tracking-tighter mono">git</div>
+                <span class="text-xl font-extrabold tracking-tight">Merch<span
+                        class="text-emerald-400">.sh</span></span>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button onclick="toggleCart()"
+                    class="relative p-2 text-slate-400 hover:text-emerald-400 transition-colors">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cart-count"
+                        class="absolute -top-1 -right-1 bg-emerald-500 text-slate-950 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="bg-gradient-to-b from-slate-950 to-slate-900 py-12 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="px-3 py-1 rounded-full border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider mono bg-emerald-500/5">v1.0.4
+                Released</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mt-4 tracking-tight">Upgrade Your <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Developer
+                    Uniform</span></h1>
+            <p class="mt-4 text-slate-400 max-w-xl mx-auto text-sm sm:text-base">Premium, production-ready apparel and
+                desk gear optimized for high-performance engineers.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+        <!-- Filters & Meta -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+            <div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto">
+                <button onclick="filterCategory('all')" id="btn-all"
+                    class="filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase mono transition-all bg-emerald-500 text-slate-950">git
+                    checkout all</button>
+                <button onclick="filterCategory('apparel')" id="btn-apparel"
+                    class="filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase mono transition-all text-slate-400 hover:text-slate-100 bg-slate-800">--apparel</button>
+                <button onclick="filterCategory('gear')" id="btn-gear"
+                    class="filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase mono transition-all text-slate-400 hover:text-slate-100 bg-slate-800">--gear</button>
+            </div>
+            <div class="text-xs text-slate-500 mono" id="item-stats">Showing all artifacts</div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500 mono">
+        <p>&copy; 2026 GitMerch. Made for developers. Powered by clean code.</p>
+    </footer>
+
+    <!-- SHOPPING CART SLIDEOUT PANEL -->
+    <div id="cart-panel" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-slate-900 border-l border-slate-800 flex flex-col shadow-2xl">
+                <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                    <h2 class="text-lg font-bold flex items-center space-x-2"><i data-lucide="shopping-bag"
+                            class="text-emerald-400"></i> <span>Staged Changes (Cart)</span></h2>
+                    <button onclick="toggleCart()" class="p-2 text-slate-400 hover:text-slate-100"><i
+                            data-lucide="x"></i></button>
+                </div>
+
+                <!-- Cart Items Container -->
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Dynamic -->
+                </div>
+
+                <!-- Cart Checkout/Summary -->
+                <div class="p-6 border-t border-slate-800 bg-slate-950/50 space-y-4">
+                    <div class="flex justify-between text-sm mono">
+                        <span class="text-slate-400">Subtotal</span>
+                        <span id="cart-subtotal" class="font-bold text-slate-100">$0.00</span>
+                    </div>
+                    <button onclick="checkout()"
+                        class="w-full bg-emerald-500 text-slate-950 py-3 rounded-xl font-bold tracking-wide hover:bg-emerald-400 transition-colors text-center block">
+                        git push origin checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ARCHITECTURE -->
+    <script>
+        // Real Mock Data Infrastructure
+        const products = [
+            { id: 1, name: "The 'Git Push --Force' Hoodie", price: 59.00, category: "apparel", description: "Heavyweight 450GSM cotton hoodie. Unapologetic. Destructive. Beautiful.", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Cherry-Pick Mechanical Keycap", price: 18.00, category: "gear", description: "Anodized aluminum artisan keycap mapped directly to your escape sequence.", img: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Merge Conflict Desk Mat", price: 32.00, category: "gear", description: "Spill-proof Cordura textile featuring syntax-highlighted git diff mappings.", img: "https://images.unsplash.com/photo-1632292224971-0d45778bd364?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Detached HEAD Heavy Tee", price: 28.00, category: "apparel", description: "Boxy relaxed fit tee. For those days when you wander away from your master branch.", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Origin/Master Thermal Mug", price: 24.00, category: "gear", description: "Vacuum insulated stainless steel container keeping assets hot for up to 12 hours.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Stash & Rebase Windbreaker", price: 75.00, category: "apparel", description: "Waterproof ripstop nylon shell with micro-engineered storage compartments.", img: "https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let cart = [];
+
+        // Application Initializer
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            lucide.createIcons();
+        });
+
+        // UI Renderer Logic
+        function renderProducts(filter) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            document.getElementById('item-stats').innerText = `Displaying ${filtered.length} objects`;
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition-all flex flex-col">
+                        <div class="relative aspect-video w-full overflow-hidden bg-slate-950">
+                            <img src="${p.img}" alt="${p.name}" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300">
+                            <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md border border-slate-800 text-slate-400 text-xs px-2 py-1 rounded-md mono">
+                                ${p.category}
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-100 tracking-tight group-hover:text-emerald-400 transition-colors">${p.name}</h3>
+                                <p class="text-sm text-slate-400 mt-2 line-clamp-2">${p.description}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/60">
+                                <span class="text-xl font-bold text-slate-200 mono">$${p.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${p.id})" class="bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all flex items-center space-x-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Stage Item</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // Filter Controls
+        function filterCategory(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase mono transition-all text-slate-400 hover:text-slate-100 bg-slate-800";
+            });
+
+            const dynamicId = cat === 'all' ? 'btn-all' : `btn-${cat}`;
+            document.getElementById(dynamicId).className = "filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase mono transition-all bg-emerald-500 text-slate-950";
+            renderProducts(cat);
+        }
+
+        // Cart State & Interactions
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const exists = cart.find(item => item.id === id);
+
+            if (exists) {
+                exists.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((acc, i) => acc + i.quantity, 0);
+            const badge = document.getElementById('cart-count');
+
+            if (count > 0) {
+                badge.innerText = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-48 flex flex-col items-center justify-center text-slate-500 space-y-2 mono text-sm">
+                        <i data-lucide="folder-open" class="w-8 h-8 opacity-40"></i>
+                        <p>Working tree clean. No staged edits.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(i => `
+                    <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
+                        <div class="flex-1 min-w-0 pr-4">
+                            <h4 class="text-sm font-bold text-slate-200 truncate">${i.name}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5 mono">$${i.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-slate-950 rounded-lg p-1 border border-slate-800">
+                            <button onclick="updateQuantity(${i.id}, -1)" class="p-1 text-slate-400 hover:text-emerald-400"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                            <span class="text-xs font-bold mono px-1 w-4 text-center">${i.quantity}</span>
+                            <button onclick="updateQuantity(${i.id}, 1)" class="p-1 text-slate-400 hover:text-emerald-400"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+            document.getElementById('cart-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            lucide.createIcons();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("Your staging area is empty. Add items before deploying.");
+            alert("Deployment successful! Your mock payment has been processed, and your order is pushed upstream.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+    </script>
+</body>
+
+</html>
