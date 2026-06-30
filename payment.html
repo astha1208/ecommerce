@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 antialiased text-gray-800">
+
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        
+        <!-- Left Side: Order Summary -->
+        <div class="md:col-span-5 bg-gray-900 text-white p-8 flex flex-col justify-between">
+            <div>
+                <h2 class="text-xl font-bold mb-6 tracking-wide text-gray-200">Order Summary</h2>
+                
+                <!-- Item List -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">Premium Subscription</p>
+                            <p class="text-xs text-gray-400">Annual Billing</p>
+                        </div>
+                        <p class="font-semibold">$120.00</p>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-gray-400">
+                        <p>Platform Tax</p>
+                        <p>$12.00</p>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-green-400">
+                        <p>Discount (WELCOME10)</p>
+                        <p>-$10.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="border-t border-gray-800 pt-6 mt-8">
+                <div class="flex justify-between items-end">
+                    <span class="text-sm text-gray-400 uppercase tracking-wider">Total Due</span>
+                    <span class="text-3xl font-extrabold tracking-tight text-white">$122.00</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 text-center">🔒 Secure 256-bit SSL Encrypted Connection</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Payment Form -->
+        <div class="md:col-span-7 p-8">
+            <h1 class="text-2xl font-bold tracking-tight mb-6">Checkout</h1>
+
+            <!-- Payment Method Tabs -->
+            <div class="flex bg-gray-100 p-1 rounded-xl mb-6">
+                <button type="button" id="tab-card" onclick="switchMethod('card')" class="w-1/2 py-2.5 text-sm font-medium rounded-lg bg-white shadow-sm text-blue-600 transition-all duration-200 cursor-pointer">
+                    💳 Credit Card
+                </button>
+                <button type="button" id="tab-paypal" onclick="switchMethod('paypal')" class="w-1/2 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 transition-all duration-200 cursor-pointer">
+                    🅿️ PayPal
+                </button>
+            </div>
+
+            <!-- Credit Card Form Section -->
+            <form id="payment-form" onsubmit="handlePayment(event)" class="space-y-4">
+                <div id="card-form-container" class="space-y-4 transition-all duration-200">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">Cardholder Name</label>
+                        <input type="text" required id="cardname" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" placeholder="John Doe">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">Card Number</label>
+                        <div class="relative">
+                            <input type="text" required id="cardnumber" maxlength="19" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all placeholder-gray-400" placeholder="4111 2222 3333 4444">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">Expiration Date</label>
+                            <input type="text" required id="expiry" maxlength="5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all placeholder-gray-400" placeholder="MM/YY">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1">CVC / CVV</label>
+                            <input type="password" required id="cvc" maxlength="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all placeholder-gray-400" placeholder="•••">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PayPal View Section (Hidden by default) -->
+                <div id="paypal-container" class="hidden text-center py-8 space-y-3 transition-all duration-200">
+                    <div class="text-4xl">🚀</div>
+                    <p class="text-sm text-gray-600">You will be redirected to PayPal to securely complete your purchase.</p>
+                </div>
+
+                <!-- Common Submit Button -->
+                <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-100 hover:shadow-none transition-all duration-200 transform active:scale-[0.99] mt-6 cursor-pointer">
+                    Pay $122.00
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Handling UI Interactivity -->
+    <script>
+        let currentMethod = 'card';
+
+        function switchMethod(method) {
+            currentMethod = method;
+            const cardTab = document.getElementById('tab-card');
+            const paypalTab = document.getElementById('tab-paypal');
+            const cardForm = document.getElementById('card-form-container');
+            const paypalForm = document.getElementById('paypal-container');
+            const submitBtn = document.getElementById('submit-btn');
+
+            // Form element references for toggling required attributes
+            const inputs = cardForm.querySelectorAll('input');
+
+            if (method === 'card') {
+                // Update Tab Styles
+                cardTab.className = "w-1/2 py-2.5 text-sm font-medium rounded-lg bg-white shadow-sm text-blue-600 transition-all duration-200 cursor-pointer";
+                paypalTab.className = "w-1/2 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 transition-all duration-200 cursor-pointer";
+                
+                // Toggle Visibility
+                cardForm.classList.remove('hidden');
+                paypalForm.classList.add('hidden');
+                
+                // Toggle HTML Validation Fields
+                inputs.forEach(input => input.setAttribute('required', ''));
+                submitBtn.innerText = "Pay $122.00";
+            } else {
+                // Update Tab Styles
+                paypalTab.className = "w-1/2 py-2.5 text-sm font-medium rounded-lg bg-white shadow-sm text-blue-600 transition-all duration-200 cursor-pointer";
+                cardTab.className = "w-1/2 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 transition-all duration-200 cursor-pointer";
+                
+                // Toggle Visibility
+                cardForm.classList.add('hidden');
+                paypalForm.classList.remove('hidden');
+                
+                // Toggle HTML Validation Fields
+                inputs.forEach(input => input.removeAttribute('required'));
+                submitBtn.innerText = "Proceed to PayPal";
+            }
+        }
+
+        // Basic UX auto-formatting for inputs
+        document.getElementById('cardnumber').addEventListener('input', function (e) {
+            this.value = this.value.replace(/\s+/g, '').replace(/(\d{4})/g, '$1 ').trim();
+        });
+
+        document.getElementById('expiry').addEventListener('input', function (e) {
+            this.value = this.value.replace(/\s+/g, '').replace(/^(\d{2})/, '$1/');
+        });
+
+        // Form submission intercept
+        function handlePayment(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Processing Transaction...";
+            
+            setTimeout(() => {
+                alert(`Success! Payment processed via ${currentMethod === 'card' ? 'Credit Card' : 'PayPal'}.`);
+                submitBtn.disabled = false;
+                switchMethod(currentMethod);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
